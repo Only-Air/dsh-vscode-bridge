@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "VS Code 工作区",
+    "description": "给 DeepSeek Harness 增加一个 vscode-workspace 技能，教 agent 通过扩展提供的 MCP 工具感知当前文件、选中内容、诊断，并把修改以 diff 形式展示在 VS Code 里。连接本身由 VS Code 扩展通过 ACP + MCP 建立；本插件只提供 DSH 侧的工作区工作流知识。"
+  }
+}
