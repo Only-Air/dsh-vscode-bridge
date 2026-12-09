@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "VS Code workspace",
+    "description": "Adds a vscode-workspace skill that teaches the agent to use the extension's MCP tools for the active file, selection, diagnostics, and diffs. The connection itself is owned by the VS Code extension (ACP + MCP); this bundle only ships the DSH-side workflow knowledge."
+  }
+}
