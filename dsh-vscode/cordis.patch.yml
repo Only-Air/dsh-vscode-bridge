@@ -1,0 +1,18 @@
+# VS Code workspace integration for DSH.
+#
+# The extension owns the connection (ACP + MCP) and the tools; this bundle only
+# adds the `vscode-workspace` skill to the catalog. The skill is mounted through
+# a second filesystem provider so it works in every profile that loads this
+# bundle, without copying files into $DSH_HOME/skills.
+- insert:
+    - id: skill-files-vscode
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: vscode
+        includeDefaultRoots: false
+        customSkillDirs:
+          # The bundle lives as a linked package under the profile's
+          # node_modules, so resolve it from the profile rather than from this
+          # file. A missing path must never throw: return a nonexistent dir and
+          # let the provider log and skip it.
+          - !!js "(() => { const p = process.getBuiltinModule('node:path'); const m = process.getBuiltinModule('node:module'); const f = process.getBuiltinModule('node:fs'); const dirs = []; const add = (value) => { if (value) dirs.push(value); }; const guess = (from) => { try { const dir = p.dirname(m.createRequire(from).resolve('@local/dsh-vscode/package.json')); return p.join(dir, 'skills'); } catch {} return undefined; }; const profileDir = process.env.DSH_PROFILE_DIR; if (profileDir) add(p.join(profileDir, 'node_modules', '@local', 'dsh-vscode', 'skills')); const home = process.env.DSH_HOME; if (home) { try { for (const name of f.readdirSync(p.join(home, 'profiles'))) add(p.join(home, 'profiles', name, 'node_modules', '@local', 'dsh-vscode', 'skills')); } catch {} } add(guess(process.argv[1])); try { add(guess(p.join(process.cwd(), 'package.json'))); } catch {} for (const dir of dirs) { try { if (f.existsSync(dir)) return dir; } catch {} } return p.join(process.cwd(), '.dsh-vscode-skills-missing'); })()"
